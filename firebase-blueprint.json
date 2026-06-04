@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Een nieuwsbericht voor de website.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "tak": { "type": "string", "enum": ["Kapoenen", "Wekab", "Jojo's", "Givers", "Jin", "Leiding", "Algemeen"] },
+        "date": { "type": "string", "format": "date" },
+        "author": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "content", "tak", "date", "author", "published"]
+    },
+    "ScoutsEvent": {
+      "title": "ScoutsEvent",
+      "description": "Een activiteit in de scouts kalender.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "takken": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["title", "date", "takken"]
+    },
+    "DocumentInfo": {
+      "title": "DocumentInfo",
+      "description": "Een downloadbaar document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "category": { "type": "string", "enum": ["Administratie", "Kamp", "Informatie"] }
+      },
+      "required": ["title", "fileUrl", "category"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Een geregistreerde gebruiker met portaaltoegang en persoonlijke balans.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "roles": { "type": "array", "items": { "type": "string", "enum": ["Leider", "Groepsleider", "Financien"] } },
+        "takken": { "type": "array", "items": { "type": "string" } },
+        "isTakleider": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "phone": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "crateCount": { "type": "number" },
+        "cratesSet": { "type": "number" }
+      },
+      "required": ["email", "name", "roles"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Een financiële transactie.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["inkomst", "uitgave", "teruggave_leiding", "kosten_leiding"] },
+        "category": { "type": "string" },
+        "receiptUrl": { "type": "string" },
+        "receiptFileName": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "assignedTak": { "type": "string" },
+        "assignedTo": { "type": "array", "items": { "type": "string" } },
+        "isPaidViaBank": { "type": "boolean" }
+      },
+      "required": ["date", "description", "amount", "type", "category", "createdBy", "isPaidViaBank"]
+    },
+    "StickerSale": {
+      "title": "StickerSale",
+      "description": "Registratie van stickerverkoop per persoon.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "amountLatten": { "type": "number" },
+        "totalStickers": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "date": { "type": "string", "format": "date" }
+      },
+      "required": ["sellerId", "sellerName", "amountLatten", "totalStickers", "totalPrice", "date"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Algemene website instellingen.",
+      "type": "object",
+      "properties": {
+        "logoUrl": { "type": "string" },
+        "heroImageUrl": { "type": "string" },
+        "privacyStatement": { "type": "string" },
+        "address": { "type": "string" },
+        "emailGeneral": { "type": "string" },
+        "emailFinance": { "type": "string" },
+        "beerCratePrice": { "type": "number" },
+        "transactionCategories": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/news": {
+      "schema": "NewsArticle",
+      "description": "Collectie van nieuwsberichten."
+    },
+    "/events": {
+      "schema": "ScoutsEvent",
+      "description": "Collectie van kalender events."
+    },
+    "/documents": {
+      "schema": "DocumentInfo",
+      "description": "Collectie van beschikbare documenten."
+    },
+    "/users": {
+      "schema": "UserAccount",
+      "description": "Collectie van geregistreerde gebruikersaccounts."
+    },
+    "/transactions": {
+      "schema": "Transaction",
+      "description": "Collectie van alle financiële transacties."
+    },
+    "/stickers": {
+      "schema": "StickerSale",
+      "description": "Collectie van alle stickerverkoop registraties."
+    },
+    "/settings/main": {
+      "schema": "SiteSettings",
+      "description": "Centrale website instellingen."
+    }
+  }
+}

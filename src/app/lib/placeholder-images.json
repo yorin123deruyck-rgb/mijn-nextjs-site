@@ -1,0 +1,47 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "app-logo",
+      "description": "Official Scouts Heule Logo",
+      "imageUrl": "/logo.png",
+      "imageHint": "scouts logo"
+    },
+    {
+      "id": "hero-image",
+      "description": "Scouts Heule groepsfoto achtergrond",
+      "imageUrl": "/hero-background.jpg",
+      "imageHint": "scouts groepsfoto"
+    },
+    {
+      "id": "kapoenen-mood",
+      "description": "Young kids playing",
+      "imageUrl": "https://picsum.photos/seed/kids1/600/400",
+      "imageHint": "children playing"
+    },
+    {
+      "id": "wekab-mood",
+      "description": "Team activity",
+      "imageUrl": "https://picsum.photos/seed/team1/600/400",
+      "imageHint": "outdoor group"
+    },
+    {
+      "id": "jojos-mood",
+      "description": "Adventure activity",
+      "imageUrl": "https://picsum.photos/seed/adv1/600/400",
+      "imageHint": "camping adventure"
+    },
+    {
+      "id": "givers-mood",
+      "description": "Teen scouts camping",
+      "imageUrl": "https://picsum.photos/seed/camp1/600/400",
+      "imageHint": "scouts bonfire"
+    },
+    {
+      "id": "jin-mood",
+      "description": "Leadership training",
+      "imageUrl": "https://picsum.photos/seed/lead1/600/400",
+      "imageHint": "leadership teamwork"
+    }
+  ]
+}
